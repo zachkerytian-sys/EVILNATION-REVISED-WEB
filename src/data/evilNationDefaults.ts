@@ -436,7 +436,6 @@ export const JERSEY_SHOOT_PORTRAITS = [
   { id: 'portrait-18', label: 'Evil Nation Portrait #18', imageUrl: '/assets/aistudio/18_a31821eb.jpg' },
   { id: 'portrait-19', label: 'Evil Nation Portrait #19', imageUrl: '/assets/aistudio/19_b9d78612.jpg' },
   { id: 'portrait-20', label: 'Evil Nation Portrait #20', imageUrl: '/assets/aistudio/20_5af9710a.jpg' },
-  { id: 'portrait-21', label: 'Evil Nation Portrait #21', imageUrl: '/assets/aistudio/21_a33f214f.jpg' },
   {
     id: 'portrait-unnie',
     label: 'EVIL•UNNIE',
