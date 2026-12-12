@@ -70,19 +70,33 @@ export function TournamentsAchievementsPage({
     [tournaments, statusFilter],
   );
 
+  const normalizeCrew = (raw: string): string => {
+    const clean = raw.trim().toUpperCase();
+    return clean === 'ASTR' ? 'ASTRO' : clean;
+  };
+
+  const [groupByTeam, setGroupByTeam] = useState(true);
+
   const sortedAchievements = useMemo(
     () => [...achievements].sort((a, b) => a.displayOrder - b.displayOrder),
     [achievements],
   );
 
+  const crewCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of sortedAchievements) {
+      const tag = normalizeCrew(item.opponentCrew);
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+    }
+    return counts;
+  }, [sortedAchievements]);
+
   const crewFilters = useMemo(
     () => [
       'ALL',
       ...Array.from(
-        new Set(
-          sortedAchievements.map((a) => a.opponentCrew.trim().toUpperCase()),
-        ),
-      ),
+        new Set(sortedAchievements.map((a) => normalizeCrew(a.opponentCrew))),
+      ).sort((a, b) => a.localeCompare(b)),
     ],
     [sortedAchievements],
   );
@@ -92,10 +106,20 @@ export function TournamentsAchievementsPage({
       crewFilter === 'ALL'
         ? sortedAchievements
         : sortedAchievements.filter(
-            (a) => a.opponentCrew.trim().toUpperCase() === crewFilter,
+            (a) => normalizeCrew(a.opponentCrew) === crewFilter,
           ),
     [sortedAchievements, crewFilter],
   );
+
+  const groupedByTeam = useMemo(() => {
+    const groups = new Map<string, Achievement[]>();
+    for (const item of filteredAchievements) {
+      const tag = normalizeCrew(item.opponentCrew);
+      const list = groups.get(tag) || [];
+      groups.set(tag, [...list, item]);
+    }
+    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b));
+  }, [filteredAchievements]);
 
   const activeIdx = useMemo(
     () => filteredAchievements.findIndex((a) => a.id === activeId),
@@ -378,34 +402,69 @@ export function TournamentsAchievementsPage({
         </section>
       ) : (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-center gap-1 p-1 bg-[#0F0F14] border border-zinc-800 rounded-md overflow-x-auto">
-              {crewFilters.map((crew) => (
-                <button
-                  key={crew}
-                  type="button"
-                  onClick={() => setCrewFilter(crew)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    crewFilter === crew
-                      ? 'bg-red-600 text-white'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  {crew === 'ALL' ? 'All Crews' : `vs ${crew}`}
-                </button>
-              ))}
+              {crewFilters.map((crew) => {
+                const count =
+                  crew === 'ALL'
+                    ? sortedAchievements.length
+                    : crewCounts.get(crew) || 0;
+                return (
+                  <button
+                    key={crew}
+                    type="button"
+                    onClick={() => setCrewFilter(crew)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      crewFilter === crew
+                        ? 'bg-red-600 text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {crew === 'ALL' ? `All Teams (${count})` : `${crew} (${count})`}
+                  </button>
+                );
+              })}
             </div>
 
-            {isAdmin && (
-              <button
-                type="button"
-                onClick={() => setShowAddForm((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors cursor-pointer w-fit"
-              >
-                <Plus className="w-4 h-4" />
-                {showAddForm ? 'Close Form' : 'Add Victory Screenshot'}
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {crewFilter === 'ALL' && (
+                <div className="flex items-center gap-1 p-1 bg-[#0F0F14] border border-zinc-800 rounded-md">
+                  <button
+                    type="button"
+                    onClick={() => setGroupByTeam(true)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                      groupByTeam
+                        ? 'bg-zinc-800 text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    By Team
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGroupByTeam(false)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                      !groupByTeam
+                        ? 'bg-zinc-800 text-white'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    All Grid
+                  </button>
+                </div>
+              )}
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setShowAddForm((v) => !v)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors cursor-pointer w-fit"
+                >
+                  <Plus className="w-4 h-4" />
+                  {showAddForm ? 'Close Form' : 'Add Victory Screenshot'}
+                </button>
+              )}
+            </div>
           </div>
 
           {feedback && (
@@ -503,75 +562,188 @@ export function TournamentsAchievementsPage({
             </form>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredAchievements.map((item) => (
-              <div
-                key={item.id}
-                className="border border-zinc-800 bg-[#0F0F14] rounded-lg overflow-hidden flex flex-col justify-between hover:border-red-600/60 transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveId(item.id)}
-                  className="text-left group cursor-pointer"
-                >
-                  <div className="relative aspect-video bg-[#08080B] overflow-hidden border-b border-zinc-800">
-                    <img
-                      src={item.imageUrl}
-                      alt={`${item.title} (${item.teamScore})`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-                    <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                      <div>
-                        <p className="font-mono text-[11px] text-red-400 uppercase">
-                          WIN · vs {item.opponentCrew}
-                        </p>
-                        <p className="font-display text-2xl font-bold text-white tabular-nums leading-none">
-                          {item.teamScore}
-                        </p>
-                      </div>
-                      <span className="font-mono text-xs text-zinc-300 bg-black/75 border border-zinc-800 px-2 py-1 rounded">
-                        Rounds {item.roundsScore}
-                      </span>
+          {crewFilter === 'ALL' && groupByTeam ? (
+            <div className="space-y-12">
+              {groupedByTeam.map(([teamName, items]) => (
+                <div key={teamName} className="space-y-5">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-zinc-800">
+                    <div>
+                      <p className="text-xs font-mono text-red-500 uppercase">
+                        Team Folder · Verified Match Log
+                      </p>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        EVIL NATION vs {teamName}
+                      </h2>
                     </div>
-                  </div>
-                  <div className="p-4 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <div className="flex items-center gap-4 text-xs text-zinc-400">
                       <span className="font-mono tabular-nums">
-                        {item.matchDate}
+                        {items.length} {items.length === 1 ? 'Match' : 'Matches'}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-amber-400 font-medium">
-                        <Trophy className="w-3.5 h-3.5" />
-                        MVP: {item.mvpIgn}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCrewFilter(teamName)}
+                        className="text-red-400 hover:text-red-300 font-semibold cursor-pointer"
+                      >
+                        Isolate Team →
+                      </button>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                    {item.mvpStats && (
-                      <p className="text-xs text-zinc-400">{item.mvpStats}</p>
-                    )}
-                    <p className="text-xs text-zinc-500 truncate pt-1">
-                      Lineup: {item.lineup.join(' · ')}
-                    </p>
                   </div>
-                </button>
-                {isAdmin && (
-                  <div className="px-4 py-2.5 border-t border-zinc-800/80 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => void handleDeleteAchievement(item.id)}
-                      className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-red-400 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Delete
-                    </button>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {items.map((item) => (
+                      <div
+                        key={item.id}
+                        className="border border-zinc-800 bg-[#0F0F14] rounded-lg overflow-hidden flex flex-col justify-between hover:border-red-600/60 transition-colors"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveId(item.id)}
+                          className="text-left group cursor-pointer"
+                        >
+                          <div className="relative aspect-video bg-[#08080B] overflow-hidden border-b border-zinc-800">
+                            <img
+                              src={item.imageUrl}
+                              alt={`${item.title} (${item.teamScore})`}
+                              referrerPolicy="no-referrer"
+                              className={`w-full h-full ${
+                                item.teamScore === 'WIN'
+                                  ? 'object-contain bg-zinc-950 p-2'
+                                  : 'object-cover group-hover:scale-[1.03]'
+                              } transition-transform duration-300`}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                            <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                              <div>
+                                <p className="font-mono text-[11px] text-red-400 uppercase">
+                                  WIN · vs {normalizeCrew(item.opponentCrew)}
+                                </p>
+                                <p className="font-display text-2xl font-bold text-white tabular-nums leading-none">
+                                  {item.teamScore}
+                                </p>
+                              </div>
+                              <span className="font-mono text-xs text-zinc-300 bg-black/75 border border-zinc-800 px-2 py-1 rounded">
+                                {item.roundsScore.includes('-')
+                                  ? `Rounds ${item.roundsScore}`
+                                  : item.roundsScore}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="p-4 space-y-2">
+                            <div className="flex items-center justify-between text-xs text-zinc-400">
+                              <span className="font-mono tabular-nums">
+                                {item.matchDate}
+                              </span>
+                              <span className="inline-flex items-center gap-1 text-amber-400 font-medium">
+                                <Trophy className="w-3.5 h-3.5" />
+                                MVP: {item.mvpIgn}
+                              </span>
+                            </div>
+                            <h3 className="font-display text-xl font-bold text-white">
+                              {item.title}
+                            </h3>
+                            {item.mvpStats && (
+                              <p className="text-xs text-zinc-400">{item.mvpStats}</p>
+                            )}
+                            <p className="text-xs text-zinc-500 truncate pt-1">
+                              Lineup: {item.lineup.join(' · ')}
+                            </p>
+                          </div>
+                        </button>
+                        {isAdmin && (
+                          <div className="px-4 py-2.5 border-t border-zinc-800/80 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteAchievement(item.id)}
+                              className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-red-400 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              Delete
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                )}
-              </div>
-            ))}
-          </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredAchievements.map((item) => (
+                <div
+                  key={item.id}
+                  className="border border-zinc-800 bg-[#0F0F14] rounded-lg overflow-hidden flex flex-col justify-between hover:border-red-600/60 transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(item.id)}
+                    className="text-left group cursor-pointer"
+                  >
+                    <div className="relative aspect-video bg-[#08080B] overflow-hidden border-b border-zinc-800">
+                      <img
+                        src={item.imageUrl}
+                        alt={`${item.title} (${item.teamScore})`}
+                        referrerPolicy="no-referrer"
+                        className={`w-full h-full ${
+                          item.teamScore === 'WIN'
+                            ? 'object-contain bg-zinc-950 p-2'
+                            : 'object-cover group-hover:scale-[1.03]'
+                        } transition-transform duration-300`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                        <div>
+                          <p className="font-mono text-[11px] text-red-400 uppercase">
+                            WIN · vs {normalizeCrew(item.opponentCrew)}
+                          </p>
+                          <p className="font-display text-2xl font-bold text-white tabular-nums leading-none">
+                            {item.teamScore}
+                          </p>
+                        </div>
+                        <span className="font-mono text-xs text-zinc-300 bg-black/75 border border-zinc-800 px-2 py-1 rounded">
+                          {item.roundsScore.includes('-')
+                            ? `Rounds ${item.roundsScore}`
+                            : item.roundsScore}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-zinc-400">
+                        <span className="font-mono tabular-nums">
+                          {item.matchDate}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-amber-400 font-medium">
+                          <Trophy className="w-3.5 h-3.5" />
+                          MVP: {item.mvpIgn}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-white">
+                        {item.title}
+                      </h3>
+                      {item.mvpStats && (
+                        <p className="text-xs text-zinc-400">{item.mvpStats}</p>
+                      )}
+                      <p className="text-xs text-zinc-500 truncate pt-1">
+                        Lineup: {item.lineup.join(' · ')}
+                      </p>
+                    </div>
+                  </button>
+                  {isAdmin && (
+                    <div className="px-4 py-2.5 border-t border-zinc-800/80 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteAchievement(item.id)}
+                        className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-red-400 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
