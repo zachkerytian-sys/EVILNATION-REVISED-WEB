@@ -443,6 +443,31 @@ export const JERSEY_SHOOT_PORTRAITS = [
     imageUrl: '/assets/aistudio/233f013fd1e34ecb951a66f2a640b41c_4d72ac8a.png',
   },
   { id: 'portrait-tian', label: 'EVIL•TIAN', imageUrl: '/assets/aistudio/TIAN_bfce21e3.png' },
+  {
+    id: 'portrait-22',
+    label: 'Evil Nation Portrait #22',
+    imageUrl: '/assets/aistudio/353a63ca-1ce0-44a0-86cb-9cf61e549cd0_5df5dd68.jpg',
+  },
+  {
+    id: 'portrait-23',
+    label: 'Evil Nation Portrait #23',
+    imageUrl: '/assets/aistudio/491eec6f-05c5-4a60-9d94-8186ba206bb8_45da80d8.jpg',
+  },
+  {
+    id: 'portrait-24',
+    label: 'Evil Nation Portrait #24',
+    imageUrl: '/assets/aistudio/44146566-dc1c-4838-b023-eb69405675f7_43a6979f.jpg',
+  },
+  {
+    id: 'portrait-25',
+    label: 'Evil Nation Portrait #25',
+    imageUrl: '/assets/aistudio/e17ad324-59b0-47f7-af80-94907efd2a6c_6f8e2627.jpg',
+  },
+  {
+    id: 'portrait-26',
+    label: 'Evil Nation Portrait #26',
+    imageUrl: '/assets/aistudio/06defaa7-cb44-4290-9fa7-f9d73397aa10_1d5e3d61.jpg',
+  },
 ];
 
 export const DEFAULT_MEMBER_PORTRAITS: Record<string, string> = {
