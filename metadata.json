@@ -1,0 +1,6 @@
+{
+  "name": "EVIL NATION — Esports Organization & Scrimmage Hub",
+  "description": "Official EVIL NATION esports organization headquarters, command leadership, competitive Teamfight rosters, Fighting Field scrimmage scheduling, tournaments, news, and recruitment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

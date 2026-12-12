@@ -1,0 +1,821 @@
+import type {
+  Achievement,
+  LeadershipMember,
+  NewsPost,
+  RosterMemberProfile,
+  Sponsor,
+  TeamfightRoster,
+  Tournament,
+} from '../types';
+
+export const ADMIN_EMAILS: string[] = [
+  'christianniruh@gmail.com',
+  'zachtian9@gmail.com',
+  'kayceecanasa09@gmail.com',
+  'angelo.catig@msugensan.edu.ph',
+  'bayanibusano@gmail.com',
+  'dejihera@gmail.com',
+  'jhosentcamonias628@gmail.com',
+  'kyusinale@gmail.com',
+  'winlovedumapi4@gmail.com',
+];
+
+export function isAdminUser(
+  email?: string | null,
+  emailVerified?: boolean | null,
+): boolean {
+  if (!email || !emailVerified) return false;
+  return ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
+
+export const EVIL_LOGO_URL = '/assets/aistudio/EvilLogo_beb119a7.png';
+export const HERO_ARTWORK_URL = '/assets/aistudio/hero-demon_f26c2cbd.png';
+export const ARENA_STAGE_BG_URL =
+  '/src/assets/images/esports_arena_hero_1797064905087.jpg';
+export const TRAINING_FACILITY_IMG_URL =
+  '/src/assets/images/esports_training_facility_1797064906887.jpg';
+export const CHAMPIONSHIP_TROPHY_IMG_URL =
+  '/src/assets/images/esports_championship_trophy_1797064907613.jpg';
+
+export const HERO_MAP_SLIDES = [
+  {
+    id: 'forgotten-station',
+    title: 'FORGOTTEN STATION',
+    subtitle: 'Fighting Field · Games 1 & 2',
+    imageUrl: '/assets/aistudio/image_c1ef27f0.png',
+  },
+  {
+    id: 'wheat-field',
+    title: 'WHEAT FIELD',
+    subtitle: 'Fighting Field · Games 3 & 4',
+    imageUrl: '/assets/aistudio/image_923d0949.png',
+  },
+  {
+    id: 'old-town',
+    title: 'OLD TOWN',
+    subtitle: 'Fighting Field · Games 5 & 6',
+    imageUrl: '/assets/aistudio/image_41cbb7ec.png',
+  },
+];
+
+export const ORG_MISSION_PARAGRAPHS: string[] = [
+  'To build a strong, disciplined, and competitive gaming organization where players are empowered to develop their skills, demonstrate their potential, and achieve excellence through teamwork, dedication, and sportsmanship.',
+  'EVILNATION is committed to fostering a culture of respect, loyalty, accountability, and unity, providing opportunities for players to compete, grow, and showcase their abilities through tournaments, teamfights, scrimmages, and other competitive activities.',
+  'Beyond competition, we strive to establish a supportive and welcoming community where every member has a sense of belonging, every contribution is valued, and every individual is encouraged to become better—not only as a player but also as a teammate and leader.',
+];
+
+export const ORG_MISSION_AUTHOR = 'Kazandra Claire';
+
+export const ORG_CORE_VALUES: { number: string; title: string; description: string }[] = [
+  {
+    number: '1',
+    title: 'UNITY',
+    description:
+      'We stand together, support one another, and never allow individual interests to destroy the strength of the team.',
+  },
+  {
+    number: '2',
+    title: 'DISCIPLINE',
+    description:
+      'We value commitment, consistency, responsibility, and dedication. Being part of EVILNATION means respecting the standards we establish.',
+  },
+  {
+    number: '3',
+    title: 'RESPECT',
+    description:
+      'We treat teammates, opponents, leaders, and the wider gaming community with dignity. Skill means nothing without character.',
+  },
+  {
+    number: '4',
+    title: 'EXCELLENCE',
+    description:
+      'We continuously improve, compete with determination, and pursue the highest standards in every match and every season.',
+  },
+  {
+    number: '5',
+    title: 'LEADERSHIP',
+    description:
+      "We develop individuals who can take responsibility, make wise decisions, guide others, and contribute to the organization's growth.",
+  },
+  {
+    number: '6',
+    title: 'LOYALTY',
+    description:
+      'We value trust, commitment, and genuine support. Our strength comes not only from the players who represent us but also from the people who stand behind us.',
+  },
+];
+
+export const DEFAULT_EXECUTIVE_LEADERS: LeadershipMember[] = [
+  {
+    id: 'evil-boss',
+    ign: 'EVIL•BOSS',
+    title: 'Clan Founder',
+    roleDetail:
+      'Overall Clan Commander, Scrimmage Authority & Teamfight Oversight',
+    tier: 'executive',
+    fbUrl: 'https://www.facebook.com/BossBoyoy18',
+    photoUrl: '/assets/aistudio/BOSS AMO.png',
+    displayOrder: 1,
+  },
+  {
+    id: 'evil-clair',
+    ign: 'EVIL•CLAIR',
+    title: 'Co-Leader · Operations',
+    roleDetail:
+      'Clan Administration, Division Coordination & Roster Governance',
+    tier: 'executive',
+    fbUrl: 'https://www.facebook.com/keisishin.canasa/',
+    photoUrl: '/assets/aistudio/CLAIR_1ead9c72.jpg',
+    displayOrder: 2,
+  },
+  {
+    id: 'renel-eyana',
+    ign: 'RENEL EYANA',
+    title: 'Discord Developer',
+    roleDetail:
+      'Discord Architecture, Server Automation & Community Infrastructure',
+    tier: 'executive',
+    fbUrl: 'https://www.facebook.com/ne1z.gg',
+    displayOrder: 3,
+  },
+  {
+    id: 'evil-tian',
+    ign: 'EVIL•TIAN',
+    title: 'Web Developer | Graphic Artist',
+    roleDetail:
+      'Website Development, Visual Direction & Clan Graphic Design',
+    tier: 'executive',
+    fbUrl: 'https://www.facebook.com/profile.php?id=61594997702055',
+    photoUrl: '/assets/aistudio/TIAN_bfce21e3.png',
+    displayOrder: 4,
+  },
+];
+
+export const DEFAULT_DIVISION_LEADERS: LeadershipMember[] = [
+  {
+    id: 'jesi',
+    ign: 'EVIL•JESI',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 5,
+  },
+  {
+    id: 'denz',
+    ign: 'EVIL•DENZ',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 6,
+  },
+  {
+    id: 'syxul',
+    ign: 'EVIL•SyXUL',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 7,
+  },
+  {
+    id: 'azumi',
+    ign: 'EVIL•AZUMI',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 8,
+  },
+  {
+    id: 'hera',
+    ign: 'EVIL•HERA',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 9,
+  },
+  {
+    id: 'lukas',
+    ign: 'EVIL•LUKAS',
+    title: 'Division Leader',
+    roleDetail:
+      'Assigned division commander overseeing squad readiness, discipline, and daily coordination.',
+    tier: 'division',
+    displayOrder: 10,
+  },
+];
+
+export const DEFAULT_MODERATORS: LeadershipMember[] = [
+  {
+    id: 'sai',
+    ign: 'EVIL•SAI',
+    title: 'Clan Moderator & Official Support Contact',
+    roleDetail: 'Clan Moderator & Official Support Contact',
+    tier: 'moderator',
+    fbUrl: 'https://www.facebook.com/jhosent.camonias',
+    displayOrder: 11,
+  },
+  {
+    id: 'lyn',
+    ign: 'EVIL•LYN',
+    title: 'Clan Moderator & Community Enforcement',
+    roleDetail: 'Clan Moderator & Community Enforcement',
+    tier: 'moderator',
+    displayOrder: 12,
+  },
+  {
+    id: 'unnie',
+    ign: 'EVIL•UNNIE',
+    title: 'Clan Moderator & Girls Division Oversight',
+    roleDetail: 'Clan Moderator & Girls Division Oversight',
+    tier: 'moderator',
+    photoUrl: '/assets/aistudio/233f013fd1e34ecb951a66f2a640b41c_4d72ac8a.png',
+    displayOrder: 13,
+  },
+];
+
+export const DEFAULT_LEADERSHIP: LeadershipMember[] = [
+  ...DEFAULT_EXECUTIVE_LEADERS,
+  ...DEFAULT_DIVISION_LEADERS,
+  ...DEFAULT_MODERATORS,
+];
+
+export const DEFAULT_SPONSORS: Sponsor[] = [
+  {
+    id: 'evil-yaads',
+    name: 'EVIL•YAADS',
+    tier: 'Major Sponsor',
+    description:
+      'Official Major Sponsor supporting Evil Nation clan events and Teamfight squads.',
+    link: '',
+    displayOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 'evil-maeden',
+    name: 'EVIL•MAEDEN',
+    tier: 'Major Sponsor',
+    description:
+      'Official Major Sponsor backing Evil Nation competitive scrimmages and community prizes.',
+    link: '',
+    displayOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'evil-elvis',
+    name: 'EVIL•ELVIS',
+    tier: 'Major Sponsor',
+    description:
+      'Official Major Sponsor powering Evil Nation operations and Teamfight division support.',
+    link: '',
+    displayOrder: 3,
+    isActive: true,
+  },
+];
+
+export const DEFAULT_ROSTERS: TeamfightRoster[] = [
+  {
+    id: 'superteam',
+    squadName: 'SUPERTEAM',
+    category: 'squad',
+    displayOrder: 1,
+    players: ['EVIL•444', 'EVIL•SHO', 'EVIL•DANZU', 'EVIL•HOWL', 'EVIL•AINA'],
+  },
+  {
+    id: 'mainteam-boys',
+    squadName: 'MAINTEAM (BOYS)',
+    category: 'squad',
+    displayOrder: 2,
+    players: ['EVIL•ANOY', 'EVIL•MAXX', 'EVIL•SORA', 'EVIL•000', 'EVIL•NOISY'],
+  },
+  {
+    id: 'mainteam-girls',
+    squadName: 'MAINTEAM (GIRLS)',
+    category: 'squad',
+    displayOrder: 3,
+    players: ['EVIL•UNNIE', 'EVIL•—RAI', 'EVIL•YSAH'],
+  },
+  {
+    id: 'team-1',
+    squadName: 'TEAM 1',
+    category: 'squad',
+    displayOrder: 4,
+    players: ['EVIL•PRIME', 'EVIL•SEEE', 'EVIL•JOK3R`', 'EVIL•XAB', 'EVIL•AKANE'],
+  },
+  {
+    id: 'team-2',
+    squadName: 'TEAM 2',
+    category: 'squad',
+    displayOrder: 5,
+    players: ['EVIL•KNOX', 'EVIL•DREYY', 'EVIL•HYU1', 'EVIL•LYN', 'EVIL•HERA'],
+  },
+  {
+    id: 'sub-team',
+    squadName: 'SUB TEAM',
+    category: 'squad',
+    displayOrder: 6,
+    players: ['EVIL•JOK3R'],
+  },
+  {
+    id: 'pool-boys',
+    squadName: 'TEAMFIGHT PLAYERS — BOYS',
+    category: 'pool',
+    displayOrder: 7,
+    players: [
+      'EVIL•444',
+      'EVIL•HOWL',
+      'EVIL•SHO',
+      'EVIL•DANZU',
+      'EVIL•ANOY',
+      'EVIL•GULAY',
+      'EVIL•MAXX',
+      'EVIL•PRIME',
+      'EVIL•SEEE',
+      'EVIL•Soap`',
+      'EVIL•XAB',
+      'EVIL•AKANE',
+      'EVIL•ΛJ罪',
+      'EVIL•KNOX',
+      'EVIL•DREYY',
+      'EVIL•HYU1',
+      'EVIL•SORA',
+      'EVIL•JOK3R',
+      'EVIL•000',
+      'EVIL•SHIN',
+      'EVIL•NOISY',
+      'EVIL•DAIKI',
+    ],
+  },
+  {
+    id: 'pool-girls',
+    squadName: 'TEAMFIGHT PLAYERS — GIRLS',
+    category: 'pool',
+    displayOrder: 8,
+    players: [
+      'EVIL•UNNIE',
+      'EVIL•—RAI',
+      'EVIL•AINA',
+      'EVIL•YSAH',
+      'EVIL•LYN',
+      'EVIL•CLAIR',
+      'EVIL•HERA',
+    ],
+  },
+];
+
+export const FIGHTING_FIELD_MAPS = [
+  {
+    id: 'forgotten',
+    name: 'Forgotten Station',
+    games: 2,
+    image: '/assets/aistudio/image_c1ef27f0.png',
+    brief: 'Rail yard, warehouse hangars, and station platforms. Games 1 & 2.',
+  },
+  {
+    id: 'wheat',
+    name: 'Wheat Field',
+    games: 2,
+    image: '/assets/aistudio/image_923d0949.png',
+    brief: 'Open harvested fields, hay bales, and perimeter compound cover. Games 3 & 4.',
+  },
+  {
+    id: 'old-town',
+    name: 'Old Town',
+    games: 2,
+    image: '/assets/aistudio/image_41cbb7ec.png',
+    brief: 'Main street crossroads and residential building corridors. Games 5 & 6.',
+  },
+];
+
+export const SCRIMMAGE_MAP_SUMMARY =
+  'Fighting Field: Forgotten (2) · Wheat (2) · Old Town (2)';
+
+export const SCRIMMAGE_RULES: string[] = [
+  'NO MEDIC',
+  'NO SWORD',
+  'FULL TEAM MIC ONLY',
+  'NO PLANK (DAGHAN BUGO ANI DILI KASABOT)',
+  'NO MACRO/UNAUTHORIZED SOFTWARE (IF CAUGHT, BAN FROM FUTURE SCRIMMAGES)',
+  'NO GHILLIE SUIT (AYAW MO PAG BINAYOT)',
+  'DO NOT GET THE HEAL FROM SUPPLY (BAWAL INJECT SA SUPPLY BOX)',
+  'NO TRASHTALK',
+  'COMPLETE THE 6 GAMES (WAY MANG QUIT)',
+  'STRICTLY NO SPECTATORS TO PROTECT PRIVACY FOR BOTH TEAMS (BISAN PAG I-LIVE NINYU, BAWAL SPECTATE!)',
+];
+
+export const EVIL_SQUAD_OPTIONS: string[] = [
+  'SUPERTEAM',
+  'MAINTEAM (BOYS)',
+  'MAINTEAM (GIRLS)',
+  'TEAM 1',
+  'TEAM 2',
+  'OPEN / ANY SQUAD',
+];
+
+export const JERSEY_SHOOT_PORTRAITS = [
+  { id: 'portrait-1', label: 'Evil Nation Portrait #1', imageUrl: '/assets/aistudio/1_0e497bed.jpg' },
+  { id: 'portrait-2', label: 'Evil Nation Portrait #2', imageUrl: '/assets/aistudio/2_44c60317.jpg' },
+  { id: 'portrait-3', label: 'Evil Nation Portrait #3', imageUrl: '/assets/aistudio/3_17a8ea62.jpg' },
+  { id: 'portrait-4', label: 'Evil Nation Portrait #4', imageUrl: '/assets/aistudio/4_4f4d4e7a.jpg' },
+  { id: 'portrait-5', label: 'Evil Nation Portrait #5', imageUrl: '/assets/aistudio/5_b9b16f37.jpg' },
+  { id: 'portrait-6', label: 'Evil Nation Portrait #6', imageUrl: '/assets/aistudio/6_70b6df35.jpg' },
+  { id: 'portrait-7', label: 'Evil Nation Portrait #7', imageUrl: '/assets/aistudio/7_a1c58de9.jpg' },
+  { id: 'portrait-8', label: 'Evil Nation Portrait #8', imageUrl: '/assets/aistudio/8_c885a39d.jpg' },
+  { id: 'portrait-9', label: 'Evil Nation Portrait #9', imageUrl: '/assets/aistudio/9_da4d266e.jpg' },
+  { id: 'portrait-10', label: 'Evil Nation Portrait #10', imageUrl: '/assets/aistudio/10_c6429e2d.jpg' },
+  { id: 'portrait-11', label: 'EVIL•BOSS', imageUrl: '/assets/aistudio/BOSS AMO.png' },
+  { id: 'portrait-12', label: 'Evil Nation Portrait #12', imageUrl: '/assets/aistudio/12_e89bbca1.jpg' },
+  { id: 'portrait-13', label: 'Evil Nation Portrait #13', imageUrl: '/assets/aistudio/13_f322b6ae.jpg' },
+  { id: 'portrait-14', label: 'Evil Nation Portrait #14', imageUrl: '/assets/aistudio/14_fbd4e905.jpg' },
+  { id: 'portrait-15', label: 'Evil Nation Portrait #15', imageUrl: '/assets/aistudio/15_3479e42f.jpg' },
+  { id: 'portrait-16', label: 'Evil Nation Portrait #16', imageUrl: '/assets/aistudio/16_c796d405.jpg' },
+  { id: 'portrait-17', label: 'EVIL•CLAIR', imageUrl: '/assets/aistudio/CLAIR_1ead9c72.jpg' },
+  { id: 'portrait-18', label: 'Evil Nation Portrait #18', imageUrl: '/assets/aistudio/18_a31821eb.jpg' },
+  { id: 'portrait-19', label: 'Evil Nation Portrait #19', imageUrl: '/assets/aistudio/19_b9d78612.jpg' },
+  { id: 'portrait-20', label: 'Evil Nation Portrait #20', imageUrl: '/assets/aistudio/20_5af9710a.jpg' },
+  { id: 'portrait-21', label: 'Evil Nation Portrait #21', imageUrl: '/assets/aistudio/21_a33f214f.jpg' },
+  {
+    id: 'portrait-unnie',
+    label: 'EVIL•UNNIE',
+    imageUrl: '/assets/aistudio/233f013fd1e34ecb951a66f2a640b41c_4d72ac8a.png',
+  },
+  { id: 'portrait-tian', label: 'EVIL•TIAN', imageUrl: '/assets/aistudio/TIAN_bfce21e3.png' },
+];
+
+export const DEFAULT_MEMBER_PORTRAITS: Record<string, string> = {
+  'lead-evil-boss': '/assets/aistudio/BOSS AMO.png',
+  'lead-evil-clair': '/assets/aistudio/CLAIR_1ead9c72.jpg',
+  'lead-evil-tian': '/assets/aistudio/TIAN_bfce21e3.png',
+  'girls-evil-clair': '/assets/aistudio/CLAIR_1ead9c72.jpg',
+  'mod-unnie': '/assets/aistudio/233f013fd1e34ecb951a66f2a640b41c_4d72ac8a.png',
+  'girls-evil-unnie': '/assets/aistudio/233f013fd1e34ecb951a66f2a640b41c_4d72ac8a.png',
+};
+
+export const RANK_OPTIONS: string[] = [
+  'Bronze',
+  'Silver',
+  'Gold',
+  'Platinum',
+  'Diamond',
+  'Master',
+  'Grandmaster',
+  'Legend',
+];
+
+export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 'win-ord-18-15',
+    title: 'Teamfight Victory vs ORD',
+    opponentCrew: 'ORD',
+    teamScore: '18 - 15',
+    roundsScore: '3 - 2',
+    mvpIgn: 'EVIL•AK4N3',
+    mvpStats: '6 Kills · 3 Assists · 1379 Damage',
+    matchDate: 'Dec 09 · 19:55',
+    lineup: ['EVIL•AK4N3', 'EVIL•KNOX', "EVIL•K'YOS", 'EVIL•DREYY', 'EVIL•1NEL'],
+    imageUrl: '/assets/aistudio/image_918ad6e1.png',
+    displayOrder: 1,
+  },
+  {
+    id: 'win-ord-19-13',
+    title: 'Teamfight Victory vs ORD',
+    opponentCrew: 'ORD',
+    teamScore: '19 - 13',
+    roundsScore: '3 - 2',
+    mvpIgn: 'EVIL•KNOX',
+    mvpStats: '9 Kills · 1 Assist · 1742 Damage',
+    matchDate: 'Dec 09 · 19:38',
+    lineup: ['EVIL•KNOX', 'EVIL•DREYY', "EVIL•K'YOS", 'EVIL•1NEL', 'EVIL•HYU1'],
+    imageUrl: '/assets/aistudio/image_13a5f4f5.png',
+    displayOrder: 2,
+  },
+  {
+    id: 'win-ord-15-3',
+    title: 'Clean Sweep Victory vs ORD',
+    opponentCrew: 'ORD',
+    teamScore: '15 - 3',
+    roundsScore: '3 - 0',
+    mvpIgn: 'EVIL•DREYY',
+    mvpStats: '6 Kills · 3 Assists · 1323 Damage',
+    matchDate: 'Dec 09 · 19:21',
+    lineup: ['EVIL•DREYY', 'EVIL•HYU1', 'EVIL•KNOX', "EVIL•K'YOS", 'EVIL•1NEL'],
+    imageUrl: '/assets/aistudio/image_c8e37ee7.png',
+    displayOrder: 3,
+  },
+  {
+    id: 'win-lam-13-11',
+    title: 'Teamfight Victory vs LAM',
+    opponentCrew: 'LAM',
+    teamScore: '13 - 11',
+    roundsScore: '2 - 1',
+    mvpIgn: 'EVIL•000',
+    mvpStats: '6 Kills · 2 Assists · 1071 Damage',
+    matchDate: 'Dec 08',
+    lineup: ['EVIL•000', 'EVIL•DΛIKI', 'EVIL•SHINN', 'EVIL•AK4N3', 'EVIL•MAXXX'],
+    imageUrl: '/assets/aistudio/image_dc9b901e.png',
+    displayOrder: 4,
+  },
+  {
+    id: 'win-lam-16-11',
+    title: 'Teamfight Victory vs LAM',
+    opponentCrew: 'LAM',
+    teamScore: '16 - 11',
+    roundsScore: '3 - 2',
+    mvpIgn: 'EVIL•000',
+    mvpStats: '5 Kills · 4 Assists · 857 Damage',
+    matchDate: 'Dec 08 · 20:19',
+    lineup: ['EVIL•000', 'EVIL•DΛIKI', 'EVIL•AK4N3', 'EVIL•SHINN', 'EVIL•MAXXX'],
+    imageUrl: '/assets/aistudio/image_0cb99f0c.png',
+    displayOrder: 5,
+  },
+  {
+    id: 'win-nbyx-17-6',
+    title: 'Dominant Victory vs NBYX',
+    opponentCrew: 'NBYX',
+    teamScore: '17 - 6',
+    roundsScore: '3 - 1',
+    mvpIgn: 'EVIL•UNNIE',
+    mvpStats: '7 Kills · 1 Assist · 978 Damage',
+    matchDate: 'Dec 07 · 22:44',
+    lineup: ['EVIL•UNNIE', 'EVIL•AK4N3', 'EVIL•ANOY', 'EVIL•HOWL'],
+    imageUrl: '/assets/aistudio/image_5d335c7e.png',
+    displayOrder: 6,
+  },
+  {
+    id: 'win-nbyx-13-7',
+    title: 'Teamfight Victory vs NBYX',
+    opponentCrew: 'NBYX',
+    teamScore: '13 - 7',
+    roundsScore: '2 - 0',
+    mvpIgn: 'EVIL•HOWL',
+    mvpStats: '6 Kills · 2 Assists · 1135 Damage',
+    matchDate: 'Dec 07 · 22:27',
+    lineup: ['EVIL•HOWL', 'EVIL•MNTΛS', 'EVIL•ANOY', 'EVIL•AK4N3', 'EVIL•UNNIE'],
+    imageUrl: '/assets/aistudio/image_63565c5d.png',
+    displayOrder: 7,
+  },
+  {
+    id: 'win-nbyx-20-13',
+    title: 'High-Kill Victory vs NBYX',
+    opponentCrew: 'NBYX',
+    teamScore: '20 - 13',
+    roundsScore: '2 - 2',
+    mvpIgn: 'EVIL•ANOY',
+    mvpStats: '6 Kills · 1 Assist · 1568 Damage',
+    matchDate: 'Dec 07 · 06:14',
+    lineup: ['EVIL•ANOY', 'EVIL•HOWL', 'EVIL•AK4N3', 'EVIL•UNNIE', 'EVIL•MAXXX'],
+    imageUrl: '/assets/aistudio/image_f71652f4.png',
+    displayOrder: 8,
+  },
+  {
+    id: 'win-astr-18-11',
+    title: 'Teamfight Victory vs ASTR',
+    opponentCrew: 'ASTR',
+    teamScore: '18 - 11',
+    roundsScore: '2 - 1',
+    mvpIgn: 'EVIL•DA1KI',
+    mvpStats: '9 Kills · 3 Assists · 1745 Damage',
+    matchDate: 'Dec 07 · 20:11',
+    lineup: ['EVIL•DA1KI', 'EVIL•SORA', 'EVIL•XAB', 'EVIL•UNNIE', 'EVIL•—KURT'],
+    imageUrl: '/assets/aistudio/image_395a2863.png',
+    displayOrder: 9,
+  },
+  {
+    id: 'win-pom-13-7-aina',
+    title: 'Teamfight Victory vs POM',
+    opponentCrew: 'POM',
+    teamScore: '13 - 7',
+    roundsScore: '3 - 1',
+    mvpIgn: 'EVIL•YSHA',
+    mvpStats: '4 Kills · 2 Assists · 995 Damage',
+    matchDate: 'Dec 07 · 20:27',
+    lineup: ['EVIL•YSHA', 'EVIL•HOWL', 'EVIL•AINA', 'EVIL•`000', 'EVIL•444何'],
+    imageUrl: '/assets/aistudio/image_3451fafe.png',
+    displayOrder: 10,
+  },
+  {
+    id: 'win-pom-13-7-444',
+    title: 'Teamfight Victory vs POM (POV)',
+    opponentCrew: 'POM',
+    teamScore: '13 - 7',
+    roundsScore: '3 - 1',
+    mvpIgn: 'EVIL•YSHA',
+    mvpStats: '4 Kills · 2 Assists · 995 Damage',
+    matchDate: 'Dec 07 · 00:25',
+    lineup: ['EVIL•YSHA', 'EVIL•HOWL', 'EVIL•AINA', 'EVIL•`000', 'EVIL•444何'],
+    imageUrl: '/assets/aistudio/image_48aae0e5.png',
+    displayOrder: 11,
+  },
+  {
+    id: 'win-pom-21-13',
+    title: 'Teamfight Victory vs POM',
+    opponentCrew: 'POM',
+    teamScore: '21 - 13',
+    roundsScore: '2 - 2',
+    mvpIgn: 'EVIL•YSHA',
+    mvpStats: '6 Kills · 2 Assists · 1543 Damage',
+    matchDate: 'Dec 07 · 00:43',
+    lineup: ['EVIL•YSHA', 'EVIL•`000', 'EVIL•444何', 'EVIL•HOWL', 'EVIL•AINA'],
+    imageUrl: '/assets/aistudio/image_1537ac5a.png',
+    displayOrder: 12,
+  },
+];
+
+export const DEFAULT_TOURNAMENTS: Tournament[] = [
+  {
+    id: 'evil-invitational-s4',
+    name: 'Evil Nation Fighting Field Invitational S4',
+    gameDivision: 'Fighting Field 5v5 Teamfight',
+    format: 'Double Elimination · 6-Game Set (Forgotten / Wheat / Old Town)',
+    prizePool: 'Sponsored by EVIL•YAADS, EVIL•MAEDEN & EVIL•ELVIS',
+    startDate: '2026-12-20',
+    endDate: '2026-12-22',
+    status: 'upcoming',
+    participatingSquad: 'SUPERTEAM & MAINTEAM (BOYS)',
+    placement: 'Seeded #1',
+    summary:
+      'Premier inter-clan 5v5 Fighting Field series enforcing strict tournament parity: zero medic, zero sword, zero macro, and full team comms.',
+    displayOrder: 1,
+  },
+  {
+    id: 'queens-division-clash',
+    name: 'Queens of the Field — Girls Division Showdown',
+    gameDivision: 'Fighting Field Girls Division',
+    format: 'Best of 6 Series · Official Clan Rules',
+    prizePool: 'Division Cup & Sponsor Backing',
+    startDate: '2026-12-14',
+    endDate: '2026-12-15',
+    status: 'ongoing',
+    participatingSquad: 'MAINTEAM (GIRLS)',
+    placement: 'Upper Bracket Finals',
+    summary:
+      'Led by EVIL•UNNIE, EVIL•—RAI, and EVIL•YSAH, Evil Nation Girls Division competes in high-tempo coordinated teamfights.',
+    displayOrder: 2,
+  },
+  {
+    id: 'december-clan-gauntlet',
+    name: 'December Inter-Crew Gauntlet vs ORD, LAM, NBYX, ASTR & POM',
+    gameDivision: 'Fighting Field 5v5 Teamfight',
+    format: 'Verified Crew Scrimmage & Ranked Series',
+    prizePool: 'Clan Ranking Points',
+    startDate: '2026-12-07',
+    endDate: '2026-12-09',
+    status: 'completed',
+    participatingSquad: 'SUPERTEAM / TEAM 1 / TEAM 2',
+    placement: '12 Verified Match Wins',
+    summary:
+      'Multi-crew gauntlet across Forgotten, Wheat, and Old Town featuring clean sweeps over ORD (15-3), NBYX (17-6), and POM (21-13).',
+    displayOrder: 3,
+  },
+];
+
+export const DEFAULT_NEWS: NewsPost[] = [
+  {
+    id: 'dispatch-hq-upgrade',
+    title: 'EVIL NATION Launches International Competitive Operations Hub',
+    category: 'Announcement',
+    publishedAt: '2026-12-12',
+    authorIgn: 'EVIL•BOSS & EVIL•CLAIR',
+    summary:
+      'Unified command directory, live Teamfight roster pools, tournament tracking, and verified Fighting Field scrimmage booking are now live.',
+    body: 'Evil Nation enters its next competitive chapter with a unified operations platform under EVIL•BOSS and Co-Leader EVIL•CLAIR. Rival crews can book 6-game Fighting Field scrimmages directly against Superteam, Mainteam, or Team 1 & 2, while incoming recruits can submit verified applications for officer review.',
+    pinned: true,
+    displayOrder: 1,
+  },
+  {
+    id: 'dispatch-ord-sweep',
+    title: 'Teamfight Squads Record 12 Straight Verified Wins Across 5 Rival Crews',
+    category: 'Match Recap',
+    publishedAt: '2026-12-09',
+    authorIgn: 'EVIL•TIAN',
+    summary:
+      'Standout MVP performances from EVIL•AK4N3, EVIL•KNOX, EVIL•DREYY, EVIL•000, EVIL•UNNIE, and EVIL•YSHA headline December match logs.',
+    body: 'Across matches against ORD, LAM, NBYX, ASTR, and POM, Evil Nation squads posted dominant scorelines including a 15-3 (3-0) clean sweep over ORD and a 17-6 victory over NBYX. All verified match screenshots and MVP stat lines are archived in the Achievements hub.',
+    pinned: false,
+    displayOrder: 2,
+  },
+  {
+    id: 'dispatch-recruitment-open',
+    title: 'Recruitment Open for Custom, Ranked & Fighting Field Teamfight Tryouts',
+    category: 'Roster',
+    publishedAt: '2026-12-06',
+    authorIgn: 'EVIL•SAI',
+    summary:
+      'Boys and Girls divisions are accepting disciplined, mic-ready players willing to carry the EVIL• tag and compete under strict zero-cheat standards.',
+    body: 'Applicants with clean account standing, active Discord and microphone availability, and readiness to Change Name (CN) upon acceptance can enlist directly on the Recruitment page. Accepted players are automatically synced to the official Teamfight Boys or Girls roster pool.',
+    pinned: false,
+    displayOrder: 3,
+  },
+  {
+    id: 'dispatch-scrimmage-protocol',
+    title: 'Mandatory 6-Game Fighting Field Scrimmage Rules Enforced',
+    category: 'Event',
+    publishedAt: '2026-12-04',
+    authorIgn: 'EVIL•BOSS',
+    summary:
+      'Forgotten (2), Wheat (2), and Old Town (2) remain the exclusive official rotation. Strictly no spectators, no medic, no sword, and no macro.',
+    body: 'Every crew booking a scrimmage with Evil Nation must confirm the 10 official Fighting Field rules issued by Boss Boyoy. Full team voice comms are mandatory and all 6 scheduled games must be completed cleanly without early quits or unauthorized spectating.',
+    pinned: false,
+    displayOrder: 4,
+  },
+];
+
+export function makeMemberId(prefix: string, ign: string): string {
+  const slug = ign
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${prefix}-${slug || 'member'}`.slice(0, 80);
+}
+
+export function buildMemberProfiles(
+  rosters: TeamfightRoster[],
+  leadership: LeadershipMember[] = DEFAULT_LEADERSHIP,
+): RosterMemberProfile[] {
+  const squadMap = new Map<string, string[]>();
+  for (const roster of rosters) {
+    if (roster.category !== 'squad') continue;
+    for (const player of roster.players) {
+      const key = player.trim().toUpperCase();
+      const list = squadMap.get(key) || [];
+      if (!list.includes(roster.squadName)) {
+        squadMap.set(key, [...list, roster.squadName]);
+      }
+    }
+  }
+
+  const profiles: RosterMemberProfile[] = [];
+  let order = 1;
+
+  for (const leader of leadership) {
+    if (leader.tier === 'executive') {
+      const isFounder = leader.id === 'evil-boss';
+      profiles.push({
+        memberId: `lead-${leader.id}`,
+        ign: leader.ign,
+        roleGroup: isFounder ? 'founder' : 'leadership',
+        roleLabel: leader.title,
+        squads: squadMap.get(leader.ign.toUpperCase()) || [],
+        fbUrl: leader.fbUrl,
+        displayOrder: order++,
+      });
+    }
+  }
+
+  for (const div of leadership) {
+    if (div.tier === 'division') {
+      profiles.push({
+        memberId: `div-${div.id}`,
+        ign: div.ign,
+        roleGroup: 'division',
+        roleLabel: div.title,
+        squads: squadMap.get(div.ign.toUpperCase()) || [],
+        fbUrl: div.fbUrl,
+        displayOrder: order++,
+      });
+    }
+  }
+
+  for (const mod of leadership) {
+    if (mod.tier === 'moderator') {
+      profiles.push({
+        memberId: `mod-${mod.id}`,
+        ign: mod.ign,
+        roleGroup: 'moderator',
+        roleLabel: mod.title,
+        squads: squadMap.get(mod.ign.toUpperCase()) || [],
+        fbUrl: mod.fbUrl,
+        displayOrder: order++,
+      });
+    }
+  }
+
+  const boysPool = rosters.find((r) => r.id === 'pool-boys')?.players || [];
+  for (const ign of boysPool) {
+    profiles.push({
+      memberId: makeMemberId('boys', ign),
+      ign,
+      roleGroup: 'boys',
+      roleLabel: 'Teamfight Boys',
+      squads: squadMap.get(ign.trim().toUpperCase()) || [],
+      displayOrder: order++,
+    });
+  }
+
+  const girlsPool = rosters.find((r) => r.id === 'pool-girls')?.players || [];
+  for (const ign of girlsPool) {
+    profiles.push({
+      memberId: makeMemberId('girls', ign),
+      ign,
+      roleGroup: 'girls',
+      roleLabel: 'Teamfight Girls',
+      squads: squadMap.get(ign.trim().toUpperCase()) || [],
+      displayOrder: order++,
+    });
+  }
+
+  return profiles;
+}

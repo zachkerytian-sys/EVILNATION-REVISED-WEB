@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email.lower() in [
+        'christianniruh@gmail.com',
+        'zachtian9@gmail.com',
+        'kayceecanasa09@gmail.com',
+        'angelo.catig@msugensan.edu.ph',
+        'bayanibusano@gmail.com',
+        'dejihera@gmail.com',
+        'jhosentcamonias628@gmail.com',
+        'kyusinale@gmail.com',
+        'winlovedumapi4@gmail.com'
+      ];
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /scrimmages/{scrimId} {
+      allow list: if resource.data.status in ['pending', 'confirmed', 'completed', 'cancelled'];
+      allow get: if isValidId(scrimId);
+      allow create: if isSignedIn()
+        && isValidId(scrimId)
+        && incoming().createdByUid == request.auth.uid
+        && incoming().crew is string && incoming().crew.size() >= 2 && incoming().crew.size() <= 80
+        && incoming().status == 'pending'
+        && incoming().rulesAgreed == true
+        && incoming().lineup is list && incoming().lineup.size() >= 1 && incoming().lineup.size() <= 8;
+      allow update: if isSignedIn() && isValidId(scrimId) && (
+        isAdmin() ||
+        (existing().createdByUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) && incoming().status == 'cancelled')
+      );
+      allow delete: if isAdmin() && isValidId(scrimId);
+    }
+
+    match /crewApplications/{appId} {
+      allow list: if isAdmin() || (isSignedIn() && resource.data.createdByUid == request.auth.uid);
+      allow get: if isValidId(appId) && (isAdmin() || (isSignedIn() && existing().createdByUid == request.auth.uid));
+      allow create: if isSignedIn()
+        && isValidId(appId)
+        && incoming().createdByUid == request.auth.uid
+        && incoming().ign is string && incoming().ign.size() >= 2 && incoming().ign.size() <= 50
+        && incoming().status == 'pending';
+      allow update: if isSignedIn() && isValidId(appId) && (
+        isAdmin() ||
+        (existing().createdByUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) && incoming().status == 'declined')
+      );
+      allow delete: if isAdmin() && isValidId(appId);
+    }
+
+    match /teamfightRosters/{rosterId} {
+      allow list: if resource.data.category in ['pool', 'squad'];
+      allow get: if isValidId(rosterId);
+      allow write: if isAdmin() && isValidId(rosterId);
+    }
+
+    match /sponsors/{sponsorId} {
+      allow list: if resource.data.isActive == true;
+      allow get: if isValidId(sponsorId);
+      allow write: if isAdmin() && isValidId(sponsorId);
+    }
+
+    match /memberGallery/{memberId} {
+      allow list: if resource.data.roleGroup in ['founder', 'leadership', 'division', 'moderator', 'boys', 'girls'];
+      allow get: if isValidId(memberId);
+      allow write: if isAdmin() && isValidId(memberId);
+    }
+
+    match /achievements/{achievementId} {
+      allow list: if resource.data.displayOrder >= 0;
+      allow get: if isValidId(achievementId);
+      allow write: if isAdmin() && isValidId(achievementId);
+    }
+
+    match /orgContent/{docId} {
+      allow list: if resource.data.kind in ['leadership', 'tournaments', 'news'];
+      allow get: if isValidId(docId);
+      allow write: if isAdmin() && isValidId(docId);
+    }
+  }
+}
