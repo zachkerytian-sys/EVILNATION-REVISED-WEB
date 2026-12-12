@@ -122,14 +122,6 @@ export function Footer({ onNavigate }: FooterProps) {
               Support (EVIL•SAI)
             </a>
             <a
-              href="https://www.facebook.com/BossBoyoy18"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-zinc-200 transition-colors"
-            >
-              Boss Boyoy
-            </a>
-            <a
               href="https://www.facebook.com/keisishin.canasa/"
               target="_blank"
               rel="noopener noreferrer"
