@@ -406,14 +406,7 @@ export const SCRIMMAGE_RULES: string[] = [
   'STRICTLY NO SPECTATORS TO PROTECT PRIVACY FOR BOTH TEAMS (BISAN PAG I-LIVE NINYU, BAWAL SPECTATE!)',
 ];
 
-export const EVIL_SQUAD_OPTIONS: string[] = [
-  'SUPERTEAM',
-  'MAINTEAM (BOYS)',
-  'MAINTEAM (GIRLS)',
-  'TEAM 1',
-  'TEAM 2',
-  'OPEN / ANY SQUAD',
-];
+
 
 export const JERSEY_SHOOT_PORTRAITS = [
   { id: 'portrait-1', label: 'Evil Nation Portrait #1', imageUrl: '/assets/aistudio/1_0e497bed.jpg' },
