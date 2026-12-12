@@ -40,7 +40,7 @@ interface PlayersGalleryPageProps {
   onNavigate: (page: PageId, anchor?: string) => void;
 }
 
-const VALID_IMAGE_URL = /^(https:\/\/|\/assets\/aistudio\/|\/src\/assets\/images\/).+$/;
+const VALID_IMAGE_URL = /^(https:\/\/|\/assets\/|\/src\/assets\/images\/).+$/;
 
 function roleLabelFor(group: MemberRoleGroup): string {
   switch (group) {
