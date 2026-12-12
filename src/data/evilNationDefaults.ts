@@ -534,7 +534,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '6 Kills · 3 Assists · 1379 Damage',
     matchDate: 'Dec 09 · 19:55',
     lineup: ['EVIL•AK4N3', 'EVIL•KNOX', "EVIL•K'YOS", 'EVIL•DREYY', 'EVIL•1NEL'],
-    imageUrl: '/assets/aistudio/946691240_2181231512480368_7733229963241926596_n_22b4a7f3.png',
+    imageUrl: teamImg('ord_4_1bGGM3MI.jpg', 'win-ord-18-15'),
     displayOrder: 1,
   },
   {
@@ -547,7 +547,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '9 Kills · 1 Assist · 1742 Damage',
     matchDate: 'Dec 09 · 19:38',
     lineup: ['EVIL•KNOX', 'EVIL•DREYY', "EVIL•K'YOS", 'EVIL•1NEL', 'EVIL•HYU1'],
-    imageUrl: '/assets/aistudio/950727308_4641258052816021_7468937064200421908_n_dd035721.png',
+    imageUrl: teamImg('ord_6_13lc1erJ.jpg', 'win-ord-19-13'),
     displayOrder: 2,
   },
   {
@@ -850,7 +850,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '4 Kills · 2 Assists · 1153 Damage',
     matchDate: 'Dec 06 · 19:30',
     lineup: ['EVIL•444何', 'EVIL•ANOY', 'EVIL•SHO', 'EVIL•HOWL', 'EVIL•AINA'],
-    imageUrl: '/assets/aistudio/944426225_1163153446687431_1875292213380709646_n_278ae7a0.png',
+    imageUrl: teamImg('ord_1_12wnUaXC.jpg', 'win-ord-16-9'),
     displayOrder: 25,
   },
   {
@@ -863,7 +863,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '6 Kills · 2 Assists · 1321 Damage',
     matchDate: 'Dec 06 · 19:43',
     lineup: ['EVIL•ANOY', 'EVIL•SHO', 'EVIL•AINA', 'EVIL•HOWL', 'EVIL•444何'],
-    imageUrl: '/assets/aistudio/945368853_1831949731384283_738840052833395499_n_6a314628.png',
+    imageUrl: teamImg('ord_2_1bJXmRaJ.jpg', 'win-ord-14-2'),
     displayOrder: 26,
   },
   {
@@ -876,7 +876,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '7 Kills · 2 Assists · 1386 Damage',
     matchDate: 'Dec 06 · 19:59',
     lineup: ['EVIL•ANOY', 'EVIL•444何', 'EVIL•HOWL', 'EVIL•AINA', 'EVIL•SHO'],
-    imageUrl: '/assets/aistudio/945684722_1769777478044140_8731242778892943728_n_f5054ef8.png',
+    imageUrl: teamImg('ord_3_1JJzgksC.jpg', 'win-ord-17-5'),
     displayOrder: 27,
   },
   {
@@ -889,7 +889,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 0 Assists · 560 Damage',
     matchDate: 'Dec 06 · 19:17',
     lineup: ['EVIL•AINA', 'EVIL•444何', 'EVIL•HOWL', 'EVIL•SHO', 'EVIL•ANOY'],
-    imageUrl: '/assets/aistudio/946718462_4202117530081309_7412724385947360688_n_32b46108.png',
+    imageUrl: teamImg('ord_5_1JKwG0cS.jpg', 'win-ord-19-13-aina'),
     displayOrder: 28,
   },
   // PHD (Drive Folder)
@@ -903,7 +903,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 1 Assist · 926 Damage',
     matchDate: 'Dec 03 · 00:30',
     lineup: ['EVIL•CLA1R', 'EVIL•UNNIE', 'EVIL•ANOY', 'EVIL•AINA', 'EVIL•YSHA'],
-    imageUrl: '/assets/aistudio/941811916_1474784247333606_6899102004485879345_n_85183033.png',
+    imageUrl: teamImg('phd_1_11rQSUXj.jpg', 'win-phd-12-6'),
     displayOrder: 29,
   },
   {
@@ -916,7 +916,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '6 Kills · 1 Assist · 1403 Damage',
     matchDate: 'Dec 03 · 00:07',
     lineup: ['EVIL•ANOY', 'EVIL•CLA1R', 'EVIL•YSHA', 'EVIL•UNNIE', 'EVIL•AINA'],
-    imageUrl: '/assets/aistudio/941887827_1163428302842377_4423282997423688993_n_9aa0f9be.png',
+    imageUrl: teamImg('phd_2_1PPZwzQ-.jpg', 'win-phd-15-2'),
     displayOrder: 30,
   },
   {
@@ -929,7 +929,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '8 Kills · 0 Assists · 1002 Damage',
     matchDate: 'Dec 03 · 00:18',
     lineup: ['EVIL•AINA', 'EVIL•UNNIE', 'EVIL•YSHA', 'EVIL•CLA1R', 'EVIL•ANOY'],
-    imageUrl: '/assets/aistudio/943714602_1054744184311628_6234504046913202077_n_98dbe3a7.png',
+    imageUrl: teamImg('phd_3_1AeR8n-g.jpg', 'win-phd-15-9'),
     displayOrder: 31,
   },
   // RTS (Drive Folder)
@@ -1009,7 +1009,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '6 Kills · 2 Assists · 1132 Damage',
     matchDate: 'Nov 27 · 01:58',
     lineup: ['EVIL•HOWL', 'EVIL•AINA', 'EVIL•CLA1R', 'EVIL•SHO', 'ASHLEY"'],
-    imageUrl: '/assets/aistudio/932115119_1181232211153559_8807154582174603459_n_82d51642.png',
+    imageUrl: teamImg('sg_1_1pWpjGN8.jpg', 'win-sg-15-7'),
     displayOrder: 37,
   },
   {
@@ -1022,7 +1022,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '4 Kills · 1 Assist · 892 Damage',
     matchDate: 'Nov 27 · 01:22',
     lineup: ['EVIL•AINA', 'EVIL•CLA1R', 'EVIL•SHO', 'ASHLEY"', 'EVIL•HOWL'],
-    imageUrl: '/assets/aistudio/934765432_1167270502382134_489407446349384670_n_fcde8902.png',
+    imageUrl: teamImg('sg_2_1zEwAWz7.jpg', 'win-sg-14-5'),
     displayOrder: 38,
   },
   {
@@ -1035,7 +1035,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '9 Kills · 1 Assist · 1851 Damage',
     matchDate: 'Nov 27 · 00:54',
     lineup: ['EVIL•AINA', 'EVIL•HOWL', 'EVIL•SHO', 'ASHLEY"', 'EVIL•CLA1R'],
-    imageUrl: '/assets/aistudio/935393204_1461601905590322_4505825461857768525_n_99fe9ccb.png',
+    imageUrl: teamImg('sg_3_1WSm1Xcz.jpg', 'win-sg-18-9'),
     displayOrder: 39,
   },
   {
@@ -1048,7 +1048,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 3 Assists · 977 Damage',
     matchDate: 'Nov 27 · 01:08',
     lineup: ['EVIL•SHO', 'EVIL•HOWL', 'ASHLEY"', 'EVIL•CLA1R', 'EVIL•AINA'],
-    imageUrl: '/assets/aistudio/935515586_1517454150230545_7982335680811470036_n_dbe56813.png',
+    imageUrl: teamImg('sg_4_13zieeQ3.jpg', 'win-sg-14-4'),
     displayOrder: 40,
   },
   {
@@ -1061,7 +1061,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 2 Assists · 1522 Damage',
     matchDate: 'Nov 27 · 01:42',
     lineup: ['EVIL•AINA', 'EVIL•SHO', 'EVIL•CLA1R', 'EVIL•HOWL', 'ASHLEY"'],
-    imageUrl: '/assets/aistudio/935515586_28472710742403707_3133673203878418768_n_f1cb6609.png',
+    imageUrl: teamImg('sg_5_1gm8q9nz.jpg', 'win-sg-16-17'),
     displayOrder: 41,
   },
   // WHITE FANG (Drive Folder)
@@ -1141,7 +1141,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 0 Assists · 896 Damage',
     matchDate: 'Dec 02 · 18:51',
     lineup: ['EVIL•GULAY', 'EVIL•SHO', 'EVIL•ANOY', 'EVIL•MAXXX', 'EVIL•—JRAI'],
-    imageUrl: '/assets/aistudio/938003797_1161391603516578_6524286992731044468_n_80cc4056.png',
+    imageUrl: teamImg('wwky_1_1ztjqEWy.jpg', 'win-wwky-15-5'),
     displayOrder: 47,
   },
   {
@@ -1154,7 +1154,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '7 Kills · 2 Assists · 1536 Damage',
     matchDate: 'Dec 02 · 18:30',
     lineup: ['EVIL•GULAY', 'EVIL•ANOY', 'EVIL•MAXXX', 'EVIL•SHO', 'EVIL•—JRAI'],
-    imageUrl: '/assets/aistudio/938717044_2589785151502049_3999953100041311003_n_b035a1a9.png',
+    imageUrl: teamImg('wwky_2_11V8tRiN.jpg', 'win-wwky-15-2'),
     displayOrder: 48,
   },
   {
@@ -1167,7 +1167,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 1 Assist · 513 Damage',
     matchDate: 'Dec 02 · 19:03',
     lineup: ['EVIL•SHO', 'EVIL•GULAY', 'EVIL•ANOY', 'EVIL•—JRAI', 'EVIL•MAXXX'],
-    imageUrl: '/assets/aistudio/938913718_1119478757666513_8015171997026067818_n_164832e1.png',
+    imageUrl: teamImg('wwky_3_1C7bxmef.jpg', 'win-wwky-15-3'),
     displayOrder: 49,
   },
   {
@@ -1180,7 +1180,7 @@ export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
     mvpStats: '5 Kills · 1 Assist · 1847 Damage',
     matchDate: 'Dec 02 · 19:25',
     lineup: ['EVIL•GULAY', 'EVIL•ANOY', 'EVIL•SHO', 'EVIL•—JRAI', 'EVIL•MAXXX'],
-    imageUrl: '/assets/aistudio/939096333_1159825576521848_7634805522136710808_n_b9873052.png',
+    imageUrl: teamImg('wwky_4_1DPVmN2w.jpg', 'win-wwky-18-15'),
     displayOrder: 50,
   },
 ];
