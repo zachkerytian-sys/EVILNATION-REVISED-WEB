@@ -663,22 +663,7 @@ export function ScrimmagePage({
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
-                    Target Evil Nation Squad
-                  </label>
-                  <select
-                    value={evilSquad}
-                    onChange={(e) => setEvilSquad(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#09090C] border border-zinc-800 rounded-md text-white focus:outline-none focus:border-red-600"
-                  >
-                    {EVIL_SQUAD_OPTIONS.map((sq) => (
-                      <option key={sq} value={sq}>
-                        {sq}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                
 
                 <div>
                   <label className="block text-xs font-medium text-zinc-300 mb-1.5">
