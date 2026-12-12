@@ -3,13 +3,13 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: ['AIzaSyDOcj710xgdLvodr', 'LxR_EMlr_JYpjKZki0'].join(''),
-  authDomain: 'evilnation-clan.firebaseapp.com',
-  projectId: 'evilnation-clan',
-  storageBucket: 'evilnation-clan.firebasestorage.app',
-  messagingSenderId: '632720800007',
-  appId: '1:632720800007:web:2bab7bfd9bed637603eda2',
-  measurementId: 'G-7WE5S4JYX1',
+  apiKey: "AIzaSyCONvp6aLG8xLkXs91NzOLIWwhJCl7OyIU",
+  authDomain: "evilnation-esports.firebaseapp.com",
+  projectId: "evilnation-esports",
+  storageBucket: "evilnation-esports.firebasestorage.app",
+  messagingSenderId: "657865739753",
+  appId: "1:657865739753:web:b30f0563960358b97f4f78",
+  measurementId: "G-DKNEW454MH"
 };
 
 const app = initializeApp(firebaseConfig);
