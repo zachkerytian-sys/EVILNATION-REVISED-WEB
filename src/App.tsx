@@ -374,6 +374,12 @@ function EvilNationApp() {
         const merged = new Map(DEFAULT_ACHIEVEMENTS.map((a) => [a.id, a]));
         for (const d of snap.docs) {
           const data = d.data();
+          const rawUrl = String(data.imageUrl || '');
+          const normalizedUrl = rawUrl.startsWith('/assets/aistudio/teams/')
+            ? rawUrl
+                .replace('/assets/aistudio/teams/', '/src/assets/images/teams/')
+                .replace(/\.png$/i, '.jpg')
+            : rawUrl;
           merged.set(d.id, {
             id: d.id,
             title: String(data.title || ''),
@@ -384,7 +390,7 @@ function EvilNationApp() {
             mvpStats: String(data.mvpStats || ''),
             matchDate: String(data.matchDate || ''),
             lineup: Array.isArray(data.lineup) ? data.lineup.map(String) : [],
-            imageUrl: String(data.imageUrl || ''),
+            imageUrl: normalizedUrl,
             displayOrder:
               typeof data.displayOrder === 'number' ? data.displayOrder : 99,
           });
