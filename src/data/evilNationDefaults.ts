@@ -10,6 +10,7 @@ import type {
 
 export const ADMIN_EMAILS: string[] = [
   'christianniruh@gmail.com',
+  'zachkerytian@gmail.com',
   'zachtian9@gmail.com',
   'kayceecanasa09@gmail.com',
   'angelo.catig@msugensan.edu.ph',
